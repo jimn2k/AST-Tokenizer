@@ -72,9 +72,22 @@ def main(path: Path, db_conn: psycopg.Connection):
 if __name__ == "__main__":
     # Example usage - normally this would be called by an orchestrator injecting the DB
     try:
-        # Mock connection for standalone run or use real one if env vars set
-        # conn = psycopg.connect("dbname=test user=postgres")
-        # main(Path('.'), conn)
-        pass
+        import os
+
+        # Basic environment variable support for DB connection
+        db_host = os.environ.get("POSTGRES_HOST", "localhost")
+        db_user = os.environ.get("POSTGRES_USER", "postgres")
+        db_password = os.environ.get("POSTGRES_PASSWORD", "postgres")
+        db_name = os.environ.get("POSTGRES_DB", "ast_tokenizer")
+
+        # Connect to DB
+        dsn = f"host={db_host} user={db_user} password={db_password} dbname={db_name}"
+
+        # Use a real connection if env vars suggest it, or if explicitly requested.
+        # For now, we attempt connection if we are running as main.
+        # Note: This might fail if DB is not up, which is expected.
+        with psycopg.connect(dsn) as conn:
+            main(Path("."), conn)
+
     except Exception as e:
-        print(e)
+        print(f"Error executing main: {e}")

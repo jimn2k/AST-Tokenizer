@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    environment:
+      - POSTGRES_HOST=db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=ast_tokenizer
+      - OLLAMA_HOST=http://ollama:11434/v1
+    depends_on:
+      - db
+      - ollama
+    volumes:
+      - .:/app
+    command: [ "uv", "run", "main.py", "/app" ]
+
+  db:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=ast_tokenizer
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # Note: You might need to pull the model manually or add an entrypoint script to pull it on startup
+
+volumes:
+  db_data:
+  ollama_data:

@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS embeddings (
+    id SERIAL PRIMARY KEY,
+    data JSONB
+);

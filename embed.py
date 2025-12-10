@@ -14,7 +14,7 @@ client = OpenAI(
     api_key="ollama",  # required but ignored
 )
 
-model_name = "embedding_gemma:latest"
+client.model= "embedding_gemma:latest"
 
 
 def chunk_ast(tree: ast.AST) -> Generator[dict[str, Any], None, None]:
@@ -30,7 +30,7 @@ def chunk_ast(tree: ast.AST) -> Generator[dict[str, Any], None, None]:
             # Generate embedding
             # Note: In a real high-throughput scenario, we would batch these.
             try:
-                response = client.embeddings.create(model=model_name, input=content)
+                response = client.embeddings.create(input=content)
                 embedding = response.data[0].embedding
             except Exception as e:
                 # Fallback or log error
