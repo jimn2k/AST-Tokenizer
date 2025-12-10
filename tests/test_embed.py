@@ -2,9 +2,10 @@ import ast
 import sys
 from unittest.mock import MagicMock, patch
 
-# Mock pydantic_ai before importing embed
+# Mock pydantic_ai and openai before importing embed
 sys.modules["pydantic_ai.models.ollama"] = MagicMock()
 sys.modules["pydantic_ai"] = MagicMock()
+sys.modules["openai"] = MagicMock()
 
 import pytest
 
@@ -48,11 +49,6 @@ def my_func():
     assert "def my_func():" in func_chunk["content"]
 
 
-@patch("embed.OllamaModel")
-def test_model_instantiated(mock_ollama):
-    # This test verifies that the model variable in embed.py is what we expect
-    # However, since we import embed at the top level, the code runs immediately.
-    # We can check the mock if we patched it before import, but we patched sys.modules.
-
-    # embed.model should be the mock instance returned by sys.modules mock
-    assert embed.model is not None
+def test_client_instantiated():
+    # Verify client is instantiated
+    assert embed.client is not None
