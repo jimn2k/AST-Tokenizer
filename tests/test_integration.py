@@ -1,11 +1,10 @@
 import pytest
 from unittest.mock import MagicMock, patch
 import sys
-from pathlib import Path
+import os
 
-# Mock psycopg and openai before import main or embed
-sys.modules["psycopg"] = MagicMock()
-sys.modules["openai"] = MagicMock()
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from pathlib import Path
 
 import main
 import embed

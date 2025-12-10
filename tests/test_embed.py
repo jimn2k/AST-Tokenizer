@@ -1,17 +1,11 @@
 import ast
 import sys
+import os
+
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from unittest.mock import MagicMock, patch
 
-# Mock pydantic_ai and openai before importing embed
-sys.modules["pydantic_ai.models.ollama"] = MagicMock()
-sys.modules["pydantic_ai"] = MagicMock()
-sys.modules["openai"] = MagicMock()
-
 import pytest
-
-# We need to ensure we can import embed even if pydantic_ai is not actually installed in the environment for this test run context,
-# but ideally we run this in an environment where it is installed.
-# Since we mocked it above, the import should succeed even if missing.
 import embed
 
 
